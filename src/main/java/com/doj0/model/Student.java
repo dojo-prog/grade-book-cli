@@ -9,6 +9,7 @@ public class Student {
     private List<GradeEntry> grades; 
 
     public Student(String studentNumber, String name) {
+        this.studentNumber = studentNumber;
         this.name = name; 
         this.grades = new ArrayList<>();
     }
