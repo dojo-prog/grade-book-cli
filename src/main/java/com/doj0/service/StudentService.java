@@ -60,7 +60,7 @@ public class StudentService {
 
     private String generateStudentNumber() {
         long stuCount = students.values().stream().count();
-        String padded = String.format("%05d", stuCount);
+        String padded = String.format("%05d", stuCount + 1);
 
         return "STU-" + LocalDateTime.now().getYear() + "-" + padded; 
     }
