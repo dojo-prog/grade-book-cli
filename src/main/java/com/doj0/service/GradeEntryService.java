@@ -77,7 +77,9 @@ public class GradeEntryService {
                 "This grade entry already exists"
             );
         }
-        
+
+        studentService.findStudent(studentNumber);
+        subjectService.findSubject(subjectCode);
 
         double roundedGrade = BigDecimal.valueOf(grade)
             .setScale(1, RoundingMode.HALF_UP)
