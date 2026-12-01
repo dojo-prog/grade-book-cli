@@ -15,13 +15,14 @@ public class GradeBook {
     private GradeEntryService gradeEntryService;
     private GradeCalculator gradeCalculator;
 
-    public GradeBook() {
-        studentService = new StudentService();
-        subjectService = new SubjectService(); 
-        gradeEntryService = new GradeEntryService(
-            studentService, 
-            subjectService
-        );
+    public GradeBook(
+        StudentService studentService,
+        SubjectService subjectService,
+        GradeEntryService gradeEntryService
+    ) {
+        this.studentService = studentService;
+        this.subjectService = subjectService; 
+        this.gradeEntryService = gradeEntryService;
         gradeCalculator = new GradeCalculator();
     }
 
