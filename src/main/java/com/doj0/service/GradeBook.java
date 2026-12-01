@@ -1,6 +1,8 @@
 package com.doj0.service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.doj0.model.GradeEntry;
 import com.doj0.model.Student;
@@ -11,6 +13,7 @@ public class GradeBook {
     private StudentService studentService;
     private SubjectService subjectService;
     private GradeEntryService gradeEntryService;
+    private GradeCalculator gradeCalculator;
 
     public GradeBook() {
         studentService = new StudentService();
@@ -19,31 +22,69 @@ public class GradeBook {
             studentService, 
             subjectService
         );
+        gradeCalculator = new GradeCalculator();
     }
 
-    public Student registerStudent() {
-        return null;
+    public Student registerStudent(String studentName) {
+        return studentService.createStudent(studentName);
     };
 
-    public Subject addSubject() {
-        return null;
+    public Subject addSubject(String subjectName, String description) {
+        return subjectService.createSubject(subjectName, description);
     };
 
-    public GradeEntry recordGrade() {
-        return null;
+    public GradeEntry recordGrade(
+        String studentNumber, 
+        String subjectCode, 
+        double grade
+    ) {
+        GradeEntry newGe = gradeEntryService.createGradeEntry(
+            studentNumber, 
+            subjectCode, 
+            grade
+        );
+
+        Student student = studentService.findStudent(studentNumber);
+        student.getGrades().add(newGe);
+
+        return newGe;
     };
 
-    public GradeEntry updateGrade() {
-        return null;
+    public GradeEntry updateGrade(
+        String studentNumber, 
+        String subjectCode, 
+        double newGrade
+    ) {
+        return gradeEntryService.updateGradeEntry(
+            studentNumber, 
+            subjectCode, 
+            newGrade
+        );
     };
 
-    public List<GradeEntry> getStudentGrades() {
-        return null;
+    public List<GradeEntry> getStudentGrades(String studentNumber) {
+        Student student = studentService.findStudent(studentNumber);
+        return student.getGrades();
     };
 
-    public void getStudentAverages() {};
+    public Map<String, Double> getStudentAverages() {
+        
+        Map<String, Double> studentAverages = new HashMap<>();
 
-    public void getStudentRankings() {};
+        for (Student student : studentService.getAllStudents()) {
+            studentAverages.put(
+                student.getStudentNumber(), 
+                gradeCalculator.calculateAverage(student.getGrades())
+            );
+        }
 
+        return studentAverages;
+    };
+
+    public List<Student> getStudentRankings() {
+        return gradeCalculator.rankStudents(
+            studentService.getAllStudents()
+        );
+    };
 
 }
