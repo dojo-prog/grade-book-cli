@@ -28,7 +28,7 @@ public class GradeBookApplication {
         );
         
         StudentMenu studentMenu = new StudentMenu(gradeBook, studentService, scanner); 
-        SubjectMenu subjectMenu = new SubjectMenu(scanner);
+        SubjectMenu subjectMenu = new SubjectMenu(gradeBook, subjectService, scanner);
         GradeMenu gradeMenu = new GradeMenu(scanner);
         ReportMenu reportMenu = new ReportMenu(scanner);
         
