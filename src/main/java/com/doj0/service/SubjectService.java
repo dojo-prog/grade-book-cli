@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.doj0.exception.DuplicateSubjectException;
+import com.doj0.exception.SubjectNotFoundException;
 import com.doj0.model.Subject;
 
 public class SubjectService {
@@ -13,11 +15,39 @@ public class SubjectService {
         subjects = new HashMap<>();
     }
 
-    public Subject findSubject() {
-        return null;
+    public Subject findSubject(String subjectCode) {
+        Subject subject = subjects.get(subjectCode);
+    
+        if (subject == null) {
+            throw new SubjectNotFoundException(
+                "Subject does not exist"
+            );
+        }
+
+        return subject;
     }
 
-    public void createSubject() {}
+    public Subject createSubject(String name, String description) {
+        boolean existing = subjects.values().stream()
+            .anyMatch(s -> s.getName().equals(name));
+
+        if (existing) {
+            throw new DuplicateSubjectException(
+                "A subject named " + name + " already exists"
+            );
+        }
+
+        String subjectCode = generateSubjectCode(name);
+
+        Subject newSubject = new Subject(
+            subjectCode, 
+            name, 
+            description.length() == 0 ? null : description
+        );
+        subjects.put(subjectCode, newSubject);
+
+        return newSubject;
+    }
 
     // Getters 
 
@@ -27,7 +57,8 @@ public class SubjectService {
 
     // Helpers
 
-    private String generateSubjectCode() {
-        return "";
+    private String generateSubjectCode(String subjectName) {
+        String padded = String.format("%05d", subjects.values().stream().count());
+        return "SUB-" + subjectName.substring(0, 3).toUpperCase() + "-" + padded;
     }
 }
