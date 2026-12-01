@@ -13,6 +13,10 @@ public class Student {
         this.grades = new ArrayList<>();
     }
 
+    public String getStudentNumber() {
+        return studentNumber;
+    }
+
     public String getName() {
         return name;
     }
