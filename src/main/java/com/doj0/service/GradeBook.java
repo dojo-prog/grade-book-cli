@@ -18,12 +18,13 @@ public class GradeBook {
     public GradeBook(
         StudentService studentService,
         SubjectService subjectService,
-        GradeEntryService gradeEntryService
+        GradeEntryService gradeEntryService,
+        GradeCalculator gradeCalculator
     ) {
         this.studentService = studentService;
         this.subjectService = subjectService; 
         this.gradeEntryService = gradeEntryService;
-        gradeCalculator = new GradeCalculator();
+        this.gradeCalculator = gradeCalculator;
     }
 
     public Student registerStudent(String studentName) {

@@ -3,6 +3,7 @@ package com.doj0.application;
 import java.util.Scanner;
 
 import com.doj0.service.GradeBook;
+import com.doj0.service.GradeCalculator;
 import com.doj0.service.GradeEntryService;
 import com.doj0.service.StudentService;
 import com.doj0.service.SubjectService;
@@ -21,10 +22,12 @@ public class GradeBookApplication {
         SubjectService subjectService = new SubjectService();
         GradeEntryService gradeEntryService = new GradeEntryService(studentService, subjectService);
 
+        GradeCalculator gradeCalculator = new GradeCalculator();
         GradeBook gradeBook = new GradeBook(
             studentService, 
             subjectService, 
-            gradeEntryService
+            gradeEntryService,
+            gradeCalculator
         );
         
         StudentMenu studentMenu = new StudentMenu(gradeBook, studentService, scanner); 
@@ -35,7 +38,13 @@ public class GradeBookApplication {
             studentService, 
             scanner
         );
-        ReportMenu reportMenu = new ReportMenu(scanner);
+        ReportMenu reportMenu = new ReportMenu(
+            gradeBook, 
+            gradeCalculator,
+            studentService,
+            gradeEntryService, 
+            scanner
+        );
         
         GradeBookMenu menu = new GradeBookMenu(
             gradeBook, 
