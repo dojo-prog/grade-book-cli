@@ -1,9 +1,11 @@
 package com.doj0.service;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.doj0.exception.DuplicateStudentException;
 import com.doj0.model.Student;
 
 public class StudentService {
@@ -13,11 +15,27 @@ public class StudentService {
         students = new HashMap<>();
     }
 
-    public Student findStudent() {
-        return null;
+    public Student findStudent(String studentNumber) {
+        return students.get(studentNumber);
     }
 
-    public void createStudent() {}
+    public Student createStudent(String name) {
+        boolean exists = students.values().stream()
+            .anyMatch(s -> s.getName().equals(name));
+
+        if (exists) {
+            throw new DuplicateStudentException(
+                "Student named " + name + " already exists in the records"
+            );
+        }
+
+        String studentNumber = generateStudentNumber();
+
+        Student newStudent = new Student(studentNumber, name);
+        students.put(studentNumber, newStudent);
+
+        return newStudent;
+    }
 
     // Getters
 
@@ -28,6 +46,9 @@ public class StudentService {
     // Helpers
 
     private String generateStudentNumber() {
-        return "";
+        long stuCount = students.values().stream().count();
+        String padded = String.format("%05d", stuCount);
+
+        return "STU-" + LocalDateTime.now().getYear() + "-" + padded; 
     }
 }
