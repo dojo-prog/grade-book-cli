@@ -16,6 +16,10 @@ public class StudentService {
         students = new HashMap<>();
     }
 
+    public List<Student> getAllStudents() {
+        return List.copyOf(students.values());
+    }
+
     public Student findStudent(String studentNumber) {
         Student student = students.get(studentNumber);
         
