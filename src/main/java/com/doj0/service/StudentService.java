@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.doj0.exception.DuplicateStudentException;
+import com.doj0.exception.StudentNotFoundException;
 import com.doj0.model.Student;
 
 public class StudentService {
@@ -16,7 +17,15 @@ public class StudentService {
     }
 
     public Student findStudent(String studentNumber) {
-        return students.get(studentNumber);
+        Student student = students.get(studentNumber);
+        
+        if (student == null) {
+            throw new StudentNotFoundException(
+                "Student does not exist in the records"
+            );
+        }
+
+        return student; 
     }
 
     public Student createStudent(String name) {
